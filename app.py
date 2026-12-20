@@ -56,7 +56,7 @@ PARTICIPANTS = [
     "九思", "Sunflower", "津东", "红花",
 ]
 
-EXCLUDED = ["成云杉", "圣惜", "宇而 | 教育成长", "阿铭", "乔左心", "俊哥AI"]
+EXCLUDED = ["成云杉", "圣惜", "学而 | 教育成长", "阿铭", "乔左心", "俊哥AI"]
 
 _LOCK = threading.RLock()
 
