@@ -28,6 +28,14 @@ from flask import Flask, request, jsonify, render_template_string
 from flask_cors import CORS
 import requests
 
+from datetime import datetime, timezone, timedelta
+
+CN_TZ = timezone(timedelta(hours=8))
+
+
+def now_str():
+    return datetime.now(CN_TZ).strftime("%Y-%m-%d %H:%M:%S")
+
 app = Flask(__name__)
 
 # 允许 dkfile.net 等静态前端跨域调用 /api/*
@@ -39,7 +47,7 @@ DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "").strip()
 DEEPSEEK_URL = os.getenv("DEEPSEEK_URL", "https://api.deepseek.com/chat/completions").strip()
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "").strip()
 try:
-    BOOK_COUNT = int(os.getenv("BOOK_COUNT", "1") or "1")
+    BOOK_COUNT = int(os.getenv("BOOK_COUNT", "8") or "8")
 except ValueError:
     BOOK_COUNT = 8
 
@@ -53,7 +61,7 @@ PARTICIPANTS = [
     "Silence", "Mr. Yu", "阿成", "蔡伟杰", "渤海的风",
     "稚方Xttus", "M.F", "未知ai文明", "Moonfuns", "风悦江南",
     "杜扬", "不锈钢-赵兴鹏", "秋天", "静悄悄", "金手指",
-    "九思", "Sunflower", "津东", "红花", "张三",
+    "九思", "Sunflower", "津东", "红花",
 ]
 
 EXCLUDED = ["成云杉", "圣僧", "学而 | 教育成长", "阿铭", "乔左心", "俊哥AI"]
@@ -215,7 +223,7 @@ def api_submit():
             "text": text,
             "score": result["score"],
             "comment": result["comment"],
-            "time": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "time": now_str(),
         }
         save_data(data)
         return jsonify({"ok": True, "score": result["score"], "comment": result["comment"]})
@@ -240,7 +248,7 @@ def api_draw():
         eligible_sorted = sorted(eligible)
         winners = rng.sample(eligible_sorted, BOOK_COUNT)
         draw_record = {
-            "time": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "time": now_str(),
             "random_source": "Python secrets.SystemRandom (OS CSPRNG)",
             "eligible_count": len(eligible),
             "book_count": BOOK_COUNT,
@@ -272,7 +280,7 @@ def api_export():
     if not check_admin(body.get("password")):
         return jsonify({"error": "管理员密码错误"}), 403
     data = load_data()
-    data["_exported_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    data["_exported_at"] = now_str()
     return jsonify(data)
 
 
