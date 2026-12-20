@@ -39,7 +39,7 @@ DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "").strip()
 DEEPSEEK_URL = os.getenv("DEEPSEEK_URL", "https://api.deepseek.com/chat/completions").strip()
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "").strip()
 try:
-    BOOK_COUNT = int(os.getenv("BOOK_COUNT", "8") or "8")
+    BOOK_COUNT = int(os.getenv("BOOK_COUNT", "1") or "1")
 except ValueError:
     BOOK_COUNT = 8
 
@@ -53,7 +53,7 @@ PARTICIPANTS = [
     "Silence", "Mr. Yu", "阿成", "蔡伟杰", "渤海的风",
     "稚方Xttus", "M.F", "未知ai文明", "Moonfuns", "风悦江南",
     "杜扬", "不锈钢-赵兴鹏", "秋天", "静悄悄", "金手指",
-    "九思", "Sunflower", "津东", "红花",
+    "九思", "Sunflower", "津东", "红花", "张三",
 ]
 
 EXCLUDED = ["成云杉", "圣僧", "学而 | 教育成长", "阿铭", "乔左心", "俊哥AI"]
